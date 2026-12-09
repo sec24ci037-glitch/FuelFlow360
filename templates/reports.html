@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuelFlow360 | Reports Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --bg: #101114;
+            --sidebar: #111216;
+            --card: #191b20;
+            --card-light: #22252c;
+            --border: #343840;
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --orange: #ff8a24;
+            --orange-light: #ffad5c;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 25px 16px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .brand {
+            padding: 5px 12px 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            color: var(--orange);
+            font-size: 23px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            color: #71717a;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 0 12px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 12px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            color: #c4c4cc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            background: var(--card-light);
+            color: var(--orange);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 138, 36, 0.13);
+            color: var(--orange);
+            border-left: 3px solid var(--orange);
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-user {
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+            padding: 20px 12px 5px;
+        }
+
+        .sidebar-user strong {
+            display: block;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .sidebar-user span {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar h2 {
+            font-size: 20px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .user-info {
+            color: var(--muted);
+            font-size: 13px;
+            background: var(--card);
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* SUMMARY CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 23px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--orange);
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .card h2 {
+            color: var(--orange);
+            font-size: 23px;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-size: 19px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        /* FILTER */
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            color: #dedee2;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--card-light);
+            color: var(--text);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--orange);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        /* BUTTONS */
+
+        button, .download, .clear {
+            display: inline-block;
+            padding: 11px 17px;
+            background: var(--orange);
+            color: #151515;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        button:hover, .download:hover {
+            background: var(--orange-light);
+        }
+
+        .download {
+            margin-bottom: 17px;
+        }
+
+        .clear {
+            background: #3b3d44;
+            color: var(--text);
+        }
+
+        .clear:hover {
+            background: #50535c;
+        }
+
+        /* TABLES */
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: var(--card-light);
+            color: var(--orange);
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--border);
+            color: #dedee2;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #22252c;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 23px;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main-content {
+                margin-left: 210px;
+                width: calc(100% - 210px);
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 15px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+                margin-bottom: 15px;
+            }
+
+            .menu-item {
+                display: inline-flex;
+                margin: 3px;
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .menu-title, .sidebar-user {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 18px;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .field input {
+                width: 100%;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>FuelFlow360</h2>
+            <p>FUEL MANAGEMENT SYSTEM</p>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="{{ url_for('dashboard') }}" class="menu-item">
+            <span class="menu-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('products') }}" class="menu-item">
+            <span class="menu-icon">▣</span>
+            Product Management
+        </a>
+
+        <a href="{{ url_for('imports') }}" class="menu-item">
+            <span class="menu-icon">⇧</span>
+            Import Centre
+        </a>
+
+        <a href="{{ url_for('inventory') }}" class="menu-item">
+            <span class="menu-icon">▤</span>
+            Inventory Management
+        </a>
+
+        <a href="{{ url_for('distributions') }}" class="menu-item">
+            <span class="menu-icon">⇄</span>
+            Distribution Management
+        </a>
+
+        <a href="{{ url_for('reports') }}" class="menu-item active">
+            <span class="menu-icon">▥</span>
+            Reports Management
+        </a>
+
+        <div class="sidebar-user">
+            <strong>FuelFlow360 User</strong>
+            <span>Management Portal</span>
+
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                <span class="menu-icon">↪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Reports Management</h2>
+                <p>Inventory, distribution and stock analytics.</p>
+            </div>
+
+            <div class="user-info">
+                FuelFlow360 Management Portal
+            </div>
+        </div>
+
+        <div class="heading">
+            <h1>Reports Overview</h1>
+            <p>Monitor fuel stock, distribution and transaction performance.</p>
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Current Stock</p>
+                <h2>{{ "%.2f"|format(total_stock|float) }} L</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Tank Capacity</p>
+                <h2>{{ "%.2f"|format(total_capacity|float) }} L</h2>
+            </div>
+
+            <div class="card">
+                <p>Fuel Distributed</p>
+                <h2>{{ "%.2f"|format(total_distributed|float) }} L</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Stock In</p>
+                <h2>{{ "%.2f"|format(total_stock_in|float) }} L</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Stock Out</p>
+                <h2>{{ "%.2f"|format(total_stock_out|float) }} L</h2>
+            </div>
+
+        </div>
+
+        <!-- DATE FILTER -->
+
+        <section class="section">
+
+            <h2>Report Date Filter</h2>
+
+            <form method="GET"
+                  action="{{ url_for('reports') }}"
+                  class="filters">
+
+                <div class="field">
+                    <label>Start Date</label>
+                    <input type="date"
+                           name="start_date"
+                           value="{{ start_date }}">
+                </div>
+
+                <div class="field">
+                    <label>End Date</label>
+                    <input type="date"
+                           name="end_date"
+                           value="{{ end_date }}">
+                </div>
+
+                <button type="submit">Apply Filter</button>
+
+                <a href="{{ url_for('reports') }}" class="clear">
+                    Clear Filter
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- INVENTORY REPORT -->
+
+        <section class="section">
+
+            <h2>01. Fuel Inventory Report</h2>
+
+            <a class="download"
+               href="{{ url_for('export_reports', type='inventory') }}">
+                ↓ Download Inventory CSV
+            </a>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tank Code</th>
+                            <th>Tank Name</th>
+                            <th>Product</th>
+                            <th>Capacity</th>
+                            <th>Current Stock</th>
+                            <th>Stock %</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for tank in inventory_records %}
+                        <tr>
+                            <td>{{ tank.tank_code }}</td>
+                            <td>{{ tank.tank_name }}</td>
+                            <td>{{ tank.product_name }}</td>
+                            <td>{{ tank.capacity }} L</td>
+                            <td>{{ tank.current_stock }} L</td>
+                            <td>{{ tank.stock_percentage or 0 }}%</td>
+                            <td>{{ tank.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="empty">
+                                No inventory records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- DISTRIBUTION REPORT -->
+
+        <section class="section">
+
+            <h2>02. Fuel Distribution Report</h2>
+
+            <a class="download"
+               href="{{ url_for(
+                   'export_reports',
+                   type='distributions',
+                   start_date=start_date,
+                   end_date=end_date
+               ) }}">
+                ↓ Download Distribution CSV
+            </a>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Distribution Code</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Destination</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in distribution_records %}
+                        <tr>
+                            <td>{{ item.distribution_code }}</td>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.quantity }} L</td>
+                            <td>{{ item.destination }}</td>
+                            <td>{{ item.distribution_date }}</td>
+                            <td>{{ item.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No distribution records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- TRANSACTION REPORT -->
+
+        <section class="section">
+
+            <h2>03. Stock In / Stock Out Report</h2>
+
+            <a class="download"
+               href="{{ url_for(
+                   'export_reports',
+                   type='transactions',
+                   start_date=start_date,
+                   end_date=end_date
+               ) }}">
+                ↓ Download Transactions CSV
+            </a>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction Code</th>
+                            <th>Tank</th>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Previous Stock</th>
+                            <th>New Stock</th>
+                            <th>User</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in transaction_records %}
+                        <tr>
+                            <td>{{ item.transaction_code }}</td>
+                            <td>{{ item.tank_code }}</td>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.transaction_type }}</td>
+                            <td>{{ item.quantity }} L</td>
+                            <td>{{ item.previous_stock }} L</td>
+                            <td>{{ item.new_stock }} L</td>
+                            <td>{{ item.username }}</td>
+                            <td>{{ item.created_at }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No stock transactions found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

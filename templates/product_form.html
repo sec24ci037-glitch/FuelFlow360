@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuelFlow360 | {{ form_title }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/products.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>FuelFlow<span>360</span></h2>
+                <small>FUEL MANAGEMENT SYSTEM</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="{{ url_for('products') }}" class="nav-link active">
+                ◈ Products
+            </a>
+
+            <a href="{{ url_for('imports') }}" class="nav-link">
+                ⇧ Import Centre
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="dot"></span>
+                System Operational
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                ⇥ Sign Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>{{ form_title }}</h1>
+                <p>FuelFlow360 Product Management</p>
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+            <div class="form-container">
+
+                <div class="form-heading">
+                    <h2>{{ form_title }}</h2>
+                    <p>Enter the product information below.</p>
+                </div>
+
+
+                {% if error %}
+                <div class="alert error">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+
+                <form method="POST">
+
+                    <div class="form-group">
+
+                        <label for="product_code">
+                            Product Code *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="product_code"
+                            name="product_code"
+                            placeholder="Example: PETROL-001"
+                            value="{{ product['product_code'] if product else '' }}"
+                            maxlength="50"
+                            required
+                        >
+
+                        <small>
+                            Enter a unique product identification code.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="product_name">
+                            Product Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="product_name"
+                            name="product_name"
+                            placeholder="Example: Petrol"
+                            value="{{ product['product_name'] if product else '' }}"
+                            maxlength="100"
+                            required
+                        >
+
+                        <small>
+                            Enter the fuel product name.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-btn">
+                            {% if product %}
+                                Save Changes
+                            {% else %}
+                                Add Product
+                            {% endif %}
+                        </button>
+
+                        <a href="{{ url_for('products') }}"
+                           class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

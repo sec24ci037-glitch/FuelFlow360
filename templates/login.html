@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FuelFlow360</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="brand-section">
+            <div class="brand-icon">F</div>
+            <h1>FUELFLOW<span>360</span></h1>
+            <p>Petroleum Products Management System</p>
+        </div>
+
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to access your control centre</p>
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">SIGN IN →</button>
+            </form>
+
+            <div class="security-note">
+                <span>🔒</span>
+                Secure access to your petroleum management system
+            </div>
+        </div>
+
+        <footer>
+            © 2026 FuelFlow360 | Industrial Management Platform
+        </footer>
+
+    </div>
+</body>
+</html>

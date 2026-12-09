@@ -1,0 +1,1331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuelFlow360 | Inventory Management</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #101114;
+            --sidebar: #111216;
+            --card: #191b20;
+            --card-light: #22252c;
+            --border: #343840;
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --orange: #ff8a24;
+            --orange-light: #ffad5c;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar);
+            color: white;
+            padding: 27px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 40px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--orange);
+            color: #111216;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            color: white;
+        }
+
+        .brand h2 span {
+            color: var(--orange);
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 8px;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .menu-heading {
+            color: #777b85;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px 15px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            padding: 14px 13px;
+            color: #c5c5cc;
+            border-radius: 9px;
+            font-size: 13px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            transition: 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background: #26282e;
+            color: white;
+        }
+
+        .menu-item.active {
+            background: #382719;
+            color: var(--orange-light);
+            border-left: 3px solid var(--orange);
+        }
+
+        .menu-icon {
+            font-size: 17px;
+            width: 20px;
+            text-align: center;
+            color: var(--orange);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .system-status {
+            border-top: 1px solid var(--border);
+            padding: 17px 8px;
+            font-size: 11px;
+            color: #c1c5ce;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #20c58a;
+            margin-right: 7px;
+        }
+
+        .logout {
+            display: block;
+            color: #ff9292;
+            padding: 12px 8px;
+            font-size: 13px;
+        }
+
+        .logout:hover {
+            background: #302020;
+            border-radius: 8px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            background: var(--bg);
+        }
+
+        .topbar {
+            background: var(--card);
+            padding: 23px 35px;
+            min-height: 85px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h1 {
+            font-size: 22px;
+            color: white;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: #382719;
+            color: var(--orange-light);
+            border: 1px solid #66401f;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .user-profile strong,
+        .user-profile small {
+            display: block;
+        }
+
+        .user-profile strong {
+            font-size: 12px;
+            color: white;
+        }
+
+        .user-profile small {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* PAGE */
+
+        .content {
+            padding: 30px 35px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 20px;
+            color: white;
+        }
+
+        .page-heading p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .export-btn {
+            background: var(--orange);
+            color: #171717;
+            padding: 12px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .export-btn:hover {
+            background: var(--orange-light);
+        }
+
+        /* ALERTS */
+
+        .alert {
+            padding: 14px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .alert.success {
+            background: #183b2d;
+            color: #69e2a5;
+            border: 1px solid #24543d;
+        }
+
+        .alert.error {
+            background: #451f23;
+            color: #ff8585;
+            border: 1px solid #74353b;
+        }
+
+        /* SUMMARY CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: #8b5425;
+        }
+
+        .stat-label {
+            color: #b5b7c0;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: 750;
+            margin-top: 14px;
+            color: white;
+        }
+
+        .stat-description {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .panel-heading {
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h3 {
+            font-size: 15px;
+            color: white;
+        }
+
+        .panel-heading p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* TANK CARDS */
+
+        .tank-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .tank-card {
+            background: #202329;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 20px;
+        }
+
+        .tank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tank-header h4 {
+            font-size: 13px;
+            color: white;
+        }
+
+        .tank-header small {
+            color: var(--muted);
+            font-size: 10px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .tank-status {
+            font-size: 9px;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .normal {
+            background: #183b2d;
+            color: #69e2a5;
+        }
+
+        .warning {
+            background: #45331b;
+            color: #ffc36a;
+        }
+
+        .critical {
+            background: #451f23;
+            color: #ff8585;
+        }
+
+        .tank-numbers {
+            display: flex;
+            justify-content: space-between;
+            margin: 22px 0 12px;
+            gap: 10px;
+        }
+
+        .tank-numbers strong {
+            font-size: 17px;
+            color: white;
+        }
+
+        .tank-numbers span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .progress-track {
+            height: 9px;
+            width: 100%;
+            background: #383c44;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e87516, #ffad5c);
+            border-radius: 20px;
+        }
+
+        .progress-fill.warning {
+            background: #e6a23c;
+        }
+
+        .progress-fill.critical {
+            background: #e65b5b;
+        }
+
+        .tank-footer {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 12px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 650;
+            color: #d4d4d8;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #454a54;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            background: #22252c;
+            color: white;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9296a0;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px #ff8a2415;
+        }
+
+        .form-group select option {
+            background: #22252c;
+            color: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn {
+            background: var(--orange);
+            color: #171717;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 22px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: var(--orange-light);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #25282e;
+        }
+
+        th {
+            background: #25282e;
+            color: #c3c5cc;
+            font-size: 10px;
+            text-align: left;
+            padding: 15px 12px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            background: var(--card);
+            color: #e4e4e7;
+            padding: 16px 12px;
+            font-size: 11px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:hover td {
+            background: #292d34;
+        }
+
+        .code {
+            color: var(--orange-light);
+            font-weight: 700;
+        }
+
+        .type-in {
+            background: #183b2d;
+            color: #69e2a5;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .type-out {
+            background: #451f23;
+            color: #ff8585;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px !important;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 10px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 750px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 17px;
+            }
+
+            .brand {
+                padding-bottom: 20px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .topbar {
+                padding: 18px;
+            }
+
+            .content {
+                padding: 20px 14px;
+            }
+
+            .tank-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+        @media(max-width: 420px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-profile {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">F</div>
+
+            <div>
+                <h2>FuelFlow<span>360</span></h2>
+                <small>FUEL MANAGEMENT SYSTEM</small>
+            </div>
+
+        </div>
+
+
+        <p class="menu-heading">MAIN MENU</p>
+
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('dashboard') }}" class="menu-item">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('products') }}" class="menu-item">
+                <span class="menu-icon">◈</span>
+                Product Management
+            </a>
+
+            <a href="{{ url_for('imports') }}" class="menu-item">
+                <span class="menu-icon">⇧</span>
+                Import Centre
+            </a>
+
+            <a href="{{ url_for('inventory') }}" class="menu-item active">
+                <span class="menu-icon">◇</span>
+                Inventory Management
+            </a>
+
+            <a href="{{ url_for('distributions') }}" class="menu-item">
+                <span class="menu-icon">▤</span>
+                Distribution Management
+            </a>
+
+            <a href="{{ url_for('reports') }}" class="menu-item">
+                <span class="menu-icon">◉</span>
+                Reports Management
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="live-dot"></span>
+                System Operational
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                ⇥ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Inventory Management</h1>
+                <p>Monitor and control your fuel stock operations.</p>
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    {{ full_name[0]|upper if full_name else 'U' }}
+                </div>
+
+                <div>
+                    <strong>{{ full_name }}</strong>
+                    <small>{{ role|capitalize }}</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+                <div>
+                    <h2>Inventory Overview</h2>
+                    <p>Track tank capacity, available stock and inventory transactions.</p>
+                </div>
+
+                <a href="{{ url_for('export_inventory') }}"
+                   class="export-btn">
+                    ↓ Export Inventory CSV
+                </a>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            {% if success %}
+                <div class="alert success">
+                    ✓ {{ success }}
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="alert error">
+                    ⚠ {{ error }}
+                </div>
+            {% endif %}
+
+
+            <!-- SUMMARY -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Storage Tanks</div>
+                    <div class="stat-value">
+                        {{ summary["tank_count"] or 0 }}
+                    </div>
+                    <div class="stat-description">
+                        Registered storage tanks
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-label">Available Stock</div>
+                    <div class="stat-value">
+                        {{ "{:,.2f}".format(summary["total_stock"] or 0) }}
+                    </div>
+                    <div class="stat-description">
+                        Total fuel in storage (Litres)
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Capacity</div>
+                    <div class="stat-value">
+                        {{ "{:,.2f}".format(summary["total_capacity"] or 0) }}
+                    </div>
+                    <div class="stat-description">
+                        Combined tank capacity (Litres)
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-label">Low Stock Alerts</div>
+                    <div class="stat-value">
+                        {{ summary["low_stock_count"] or 0 }}
+                    </div>
+                    <div class="stat-description">
+                        Tanks at or below 20% capacity
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- TANK OVERVIEW -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Tank Stock Overview</h3>
+
+                    <p>Live stock levels for all registered tanks.</p>
+
+                </div>
+
+
+                <div class="tank-grid">
+
+                    {% for tank in tanks %}
+
+                    {% set percentage = tank["stock_percentage"] or 0 %}
+                    {% set percentage = [percentage, 100] | min %}
+                    {% set percentage = [percentage, 0] | max %}
+
+                    <div class="tank-card">
+
+                        <div class="tank-header">
+
+                            <div>
+                                <h4>{{ tank["tank_name"] }}</h4>
+
+                                <small>
+                                    {{ tank["tank_code"] }} ·
+                                    {{ tank["product_name"] }}
+                                </small>
+                            </div>
+
+
+                            {% if tank["status"] != "Active" %}
+
+                                <span class="tank-status critical">
+                                    Inactive
+                                </span>
+
+                            {% elif percentage <= 10 %}
+
+                                <span class="tank-status critical">
+                                    Critical
+                                </span>
+
+                            {% elif percentage <= 20 %}
+
+                                <span class="tank-status warning">
+                                    Low Stock
+                                </span>
+
+                            {% else %}
+
+                                <span class="tank-status normal">
+                                    Normal
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="tank-numbers">
+
+                            <div>
+                                <strong>
+                                    {{ "{:,.2f}".format(tank["current_stock"] or 0) }}
+                                </strong>
+
+                                <br>
+
+                                <span>Current Stock (Litres)</span>
+                            </div>
+
+
+                            <div style="text-align:right">
+                                <strong>{{ percentage }}%</strong>
+                                <br>
+                                <span>Tank Level</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill
+                                {% if percentage <= 10 %}critical
+                                {% elif percentage <= 20 %}warning
+                                {% endif %}"
+                                style="width: {{ percentage }}%;">
+                            </div>
+
+                        </div>
+
+
+                        <div class="tank-footer">
+
+                            <span>
+                                Capacity:
+                                {{ "{:,.2f}".format(tank["capacity"] or 0) }} L
+                            </span>
+
+                            <span>
+                                Remaining:
+                                {{ "{:,.2f}".format((tank["capacity"] or 0) - (tank["current_stock"] or 0)) }} L
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="empty-state">
+                        No tanks registered. Add tanks before managing inventory.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- STOCK UPDATE FORM -->
+
+            {% if role in ["admin", "manager", "dispatcher"] %}
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Stock Adjustment</h3>
+
+                    <p>
+                        Add new stock or remove existing stock from a storage tank.
+                    </p>
+
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('update_inventory') }}"
+                      onsubmit="return confirmStockUpdate();">
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="tank_id">
+                                Select Storage Tank *
+                            </label>
+
+                            <select name="tank_id"
+                                    id="tank_id"
+                                    required>
+
+                                <option value="">
+                                    Select a tank
+                                </option>
+
+                                {% for tank in tanks %}
+
+                                    {% if tank["status"] == "Active" %}
+
+                                    <option value="{{ tank['id'] }}">
+
+                                        {{ tank["tank_code"] }}
+                                        -
+                                        {{ tank["product_name"] }}
+
+                                    </option>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="transaction_type">
+                                Transaction Type *
+                            </label>
+
+                            <select name="transaction_type"
+                                    id="transaction_type"
+                                    required>
+
+                                <option value="">
+                                    Select transaction
+                                </option>
+
+                                <option value="STOCK_IN">
+                                    Add Stock (Stock In)
+                                </option>
+
+                                <option value="STOCK_OUT">
+                                    Remove Stock (Stock Out)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="quantity">
+                                Quantity (Litres) *
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                name="quantity"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter quantity"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="reference_number">
+                                Reference Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reference_number"
+                                name="reference_number"
+                                placeholder="Example: REF-1001"
+                                maxlength="100"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="notes">
+                                Transaction Notes
+                            </label>
+
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                placeholder="Enter additional details..."
+                                maxlength="1000"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <button type="submit" class="submit-btn">
+                                Save Stock Transaction
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- TRANSACTION HISTORY -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <h3>Inventory Transaction History</h3>
+
+                    <p>
+                        Latest stock additions and removals.
+                    </p>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Tank</th>
+                                <th>Product</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Previous Stock</th>
+                                <th>New Stock</th>
+                                <th>User</th>
+                                <th>Date</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for transaction in transactions %}
+
+                            <tr>
+
+                                <td class="code">
+                                    {{ transaction["transaction_code"] }}
+                                </td>
+
+                                <td>
+                                    {{ transaction["tank_code"] }}
+                                </td>
+
+                                <td>
+                                    {{ transaction["product_name"] }}
+                                </td>
+
+                                <td>
+
+                                    {% if transaction["transaction_type"] == "STOCK_IN" %}
+
+                                        <span class="type-in">
+                                            STOCK IN
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="type-out">
+                                            STOCK OUT
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+                                    {{ "{:,.2f}".format(transaction["quantity"]) }} L
+                                </td>
+
+                                <td>
+                                    {{ "{:,.2f}".format(transaction["previous_stock"]) }} L
+                                </td>
+
+                                <td>
+                                    {{ "{:,.2f}".format(transaction["new_stock"]) }} L
+                                </td>
+
+                                <td>
+                                    {{ transaction["username"] }}
+                                </td>
+
+                                <td>
+                                    {{ transaction["created_at"] }}
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="9" class="empty-state">
+                                    No inventory transactions available yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <footer class="footer">
+                FuelFlow360 © 2026 · Inventory Management System
+            </footer>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    function confirmStockUpdate() {
+
+        const tank = document.getElementById("tank_id").value;
+
+        const type = document.getElementById(
+            "transaction_type"
+        ).value;
+
+        const quantity = document.getElementById(
+            "quantity"
+        ).value;
+
+        if (!tank || !type || !quantity) {
+
+            alert("Please complete all required fields.");
+
+            return false;
+        }
+
+        if (Number(quantity) <= 0 || !Number.isFinite(Number(quantity))) {
+
+            alert("Please enter a valid positive quantity.");
+
+            return false;
+        }
+
+        const operation = type === "STOCK_IN"
+            ? "ADD"
+            : "REMOVE";
+
+        return confirm(
+            "Are you sure you want to " +
+            operation +
+            " " +
+            quantity +
+            " litres of fuel?"
+        );
+
+    }
+
+</script>
+
+</body>
+</html>

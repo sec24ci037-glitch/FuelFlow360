@@ -1,0 +1,1744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuelFlow360 | Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+/* =========================================
+   FUELFLOW360 PREMIUM BLACK DASHBOARD THEME
+========================================= */
+
+:root {
+    --bg: #101114;
+    --surface: #191b20;
+    --surface-2: #202329;
+    --border: #30343c;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --orange: #ff8a24;
+    --orange-light: #ffad5c;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.sidebar {
+    background: #111216;
+    border-right: 1px solid var(--border);
+    box-shadow: 8px 0 30px rgba(0,0,0,.18);
+}
+
+.brand-icon {
+    background: linear-gradient(135deg, #ff9b3d, #e85d04);
+    color: #171717;
+    box-shadow: 0 5px 18px rgba(255,138,36,.25);
+}
+
+.brand h2 span {
+    color: var(--orange);
+}
+
+.menu-heading {
+    color: #737782;
+}
+
+.menu-item {
+    color: #b7bac3;
+    transition: all .25s ease;
+}
+
+.menu-item:hover {
+    background: #26282e;
+    color: white;
+    transform: translateX(3px);
+}
+
+.menu-item.active {
+    background: linear-gradient(90deg, #382719, #25201c);
+    color: var(--orange-light);
+    border-left: 3px solid var(--orange);
+}
+
+.menu-icon {
+    color: var(--orange);
+}
+
+.system-status {
+    border-top-color: var(--border);
+    color: #c6c7cc;
+}
+
+.logout-link {
+    color: #ff9292;
+    border-radius: 8px;
+}
+
+.logout-link:hover {
+    background: #302020;
+}
+
+.main-content {
+    background: var(--bg);
+}
+
+.topbar {
+    background: #17191e;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+    color: #ffffff;
+    letter-spacing: -.5px;
+}
+
+.topbar p {
+    color: var(--muted);
+}
+
+.avatar {
+    background: #382719;
+    color: var(--orange-light);
+    border: 1px solid #66401f;
+}
+
+.user-profile strong {
+    color: white;
+}
+
+.user-profile small {
+    color: var(--muted);
+}
+
+.dashboard-content {
+    background: var(--bg);
+}
+
+.overview-heading h2 {
+    color: #ffffff;
+    font-size: 22px;
+    letter-spacing: -.4px;
+}
+
+.overview-heading p {
+    color: var(--muted);
+}
+
+.live-badge {
+    background: #183126;
+    color: #55d99b;
+    border: 1px solid #24543d;
+}
+
+.live-badge .live-dot {
+    background: #35d58c;
+    box-shadow: 0 0 10px rgba(53,213,140,.65);
+}
+
+/* STAT CARDS */
+
+.stats-grid {
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #202329, #181a1f);
+    border: 1px solid #30343c;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16);
+    transition: transform .25s ease, border-color .25s ease,
+                box-shadow .25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5425;
+    box-shadow: 0 12px 30px rgba(0,0,0,.28);
+}
+
+.stat-label {
+    color: #b5b7c0;
+}
+
+.stat-icon {
+    background: #382719;
+    color: var(--orange-light);
+    border: 1px solid #66401f;
+}
+
+.icon-blue,
+.icon-purple,
+.icon-green,
+.icon-orange {
+    background: #382719;
+    color: var(--orange-light);
+}
+
+.stat-value {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.stat-description {
+    color: #9296a0;
+}
+
+/* CHART PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.14);
+}
+
+.panel-heading h3,
+.inventory-header h3 {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.panel-heading p,
+.inventory-header p {
+    color: var(--muted);
+}
+
+/* INVENTORY TABLE */
+
+.tank-count-badge {
+    background: #382719;
+    color: var(--orange-light);
+    border: 1px solid #66401f;
+}
+
+.inventory-table th {
+    background: #25282e;
+    color: #c3c5cc;
+    border-bottom: 1px solid var(--border);
+}
+
+.inventory-table td {
+    color: #e4e4e7;
+    border-bottom: 1px solid #30343c;
+}
+
+.inventory-table tbody tr {
+    transition: background .2s ease;
+}
+
+.inventory-table tbody tr:hover {
+    background: #25282e;
+}
+
+.tank-code {
+    color: var(--orange-light);
+}
+
+.progress-track {
+    background: #383c44;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #e87516, #ffad5c);
+}
+
+.progress-fill.warning {
+    background: #f2a93b;
+}
+
+.progress-fill.danger {
+    background: #ef6262;
+}
+
+.percentage {
+    color: #d4d4d8;
+}
+
+.status-normal {
+    background: #183b2d;
+    color: #69e2a5;
+}
+
+.status-warning {
+    background: #45331b;
+    color: #ffc36a;
+}
+
+.status-danger {
+    background: #451f23;
+    color: #ff8585;
+}
+
+.empty-row {
+    color: #a1a1aa;
+}
+
+/* RECENT ACTIVITIES */
+
+.activity-item {
+    border-bottom-color: var(--border);
+}
+
+.activity-icon {
+    background: #382719;
+    color: var(--orange-light);
+    border: 1px solid #66401f;
+}
+
+.activity-details strong {
+    color: #f4f4f5;
+}
+
+.activity-details p {
+    color: #a1a1aa;
+}
+
+.activity-date {
+    color: #858995;
+}
+
+/* FOOTER */
+
+.footer {
+    color: #777b85;
+    border-top: 1px solid var(--border);
+    margin-top: 15px;
+}
+
+/* SCROLLBAR */
+
+.table-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #202329;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #555963;
+    border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--orange);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .sidebar {
+        background: #111216;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navigation {
+        gap: 6px;
+    }
+
+    .menu-item {
+        background: #1b1d22;
+    }
+
+    .topbar {
+        background: #17191e;
+    }
+
+    .dashboard-content {
+        background: var(--bg);
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fc;
+            color: #24334a;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 274px;
+            min-height: 100vh;
+            background: #17243b;
+            color: white;
+            padding: 27px 19px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 40px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: #3978ed;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand h2 span {
+            color: #70a5ff;
+        }
+
+        .brand small {
+            display: block;
+            color: #91a0b6;
+            font-size: 8px;
+            letter-spacing: 1.1px;
+            margin-top: 4px;
+        }
+
+        .menu-heading {
+            font-size: 10px;
+            color: #8493a9;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px 15px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            padding: 15px 13px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #aebbd0;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #263c5e;
+            color: white;
+        }
+
+        .menu-item.active {
+            background: #294365;
+            color: white;
+            border-left: 3px solid #69a0ff;
+        }
+
+        .menu-icon {
+            font-size: 18px;
+            width: 22px;
+            text-align: center;
+        }
+
+        .coming-soon {
+            margin-left: auto;
+            font-size: 9px;
+            color: #77879f;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .system-status {
+            border-top: 1px solid #34435b;
+            padding: 18px 8px;
+            font-size: 11px;
+            color: #c1ccda;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #20c58a;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        .logout-link {
+            display: block;
+            color: #ffaaaa;
+            padding: 13px 9px;
+            font-size: 13px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            min-height: 88px;
+            padding: 18px 35px;
+            border-bottom: 1px solid #e9eef5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 22px;
+            color: #1d2b42;
+        }
+
+        .topbar p {
+            font-size: 12px;
+            color: #8a96a8;
+            margin-top: 6px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #eaf1ff;
+            color: #3978ed;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .user-profile strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .user-profile small {
+            display: block;
+            color: #8a96a8;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        /* DASHBOARD CONTENT */
+
+        .dashboard-content {
+            padding: 32px 37px;
+            max-width: 1700px;
+            margin: auto;
+        }
+
+        .overview-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .overview-heading h2 {
+            font-size: 20px;
+            color: #25354b;
+        }
+
+        .overview-heading p {
+            color: #8996a9;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .live-badge {
+            background: #e9f9f3;
+            color: #168b67;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 19px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #eaf0f6;
+            border-radius: 13px;
+            padding: 23px;
+            min-width: 0;
+            box-shadow: 0 3px 12px rgba(30, 55, 90, 0.025);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-label {
+            color: #8290a2;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .icon-blue {
+            color: #3978ed;
+            background: #edf3ff;
+        }
+
+        .icon-purple {
+            color: #9560d7;
+            background: #f4edff;
+        }
+
+        .icon-green {
+            color: #19a77b;
+            background: #e7f9f2;
+        }
+
+        .icon-orange {
+            color: #e69a36;
+            background: #fff4e5;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 750;
+            color: #1c2c43;
+            margin-top: 22px;
+            word-break: break-word;
+        }
+
+        .stat-description {
+            color: #96a1b0;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        /* CHARTS */
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.85fr;
+            gap: 19px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #eaf0f6;
+            border-radius: 13px;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .panel-heading {
+            margin-bottom: 24px;
+        }
+
+        .panel-heading h3 {
+            color: #25354b;
+            font-size: 14px;
+        }
+
+        .panel-heading p {
+            color: #8c99aa;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 275px;
+            width: 100%;
+        }
+
+        .distribution-container {
+            position: relative;
+            height: 275px;
+            max-width: 360px;
+            margin: auto;
+        }
+
+        /* INVENTORY */
+
+        .inventory-panel {
+            margin-bottom: 25px;
+        }
+
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 23px;
+            gap: 10px;
+        }
+
+        .inventory-header h3 {
+            font-size: 15px;
+        }
+
+        .inventory-header p {
+            font-size: 11px;
+            color: #8c99aa;
+            margin-top: 7px;
+        }
+
+        .tank-count-badge {
+            background: #edf3ff;
+            color: #3978ed;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .inventory-table th {
+            background: #f7f9fc;
+            color: #8996a8;
+            font-size: 10px;
+            text-align: left;
+            padding: 15px;
+            text-transform: uppercase;
+        }
+
+        .inventory-table td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #edf1f6;
+            font-size: 12px;
+        }
+
+        .tank-code {
+            color: #3978ed;
+            font-weight: 700;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 145px;
+        }
+
+        .progress-track {
+            width: 100px;
+            height: 7px;
+            background: #e9eef5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: #3978ed;
+        }
+
+        .progress-fill.warning {
+            background: #e6a23c;
+        }
+
+        .progress-fill.danger {
+            background: #e65b5b;
+        }
+
+        .percentage {
+            font-size: 10px;
+            color: #68778b;
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-normal {
+            background: #e6f8f1;
+            color: #15936a;
+        }
+
+        .status-warning {
+            background: #fff5e6;
+            color: #c48a32;
+        }
+
+        .status-danger {
+            background: #fff0f0;
+            color: #d84e4e;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #929eae;
+            padding: 35px !important;
+        }
+
+        /* RECENT ACTIVITIES */
+
+        .activity-panel {
+            margin-bottom: 25px;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 13px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf1f6;
+            align-items: flex-start;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #edf3ff;
+            color: #3978ed;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .activity-details {
+            min-width: 0;
+        }
+
+        .activity-details strong {
+            display: block;
+            font-size: 11px;
+            color: #34435a;
+        }
+
+        .activity-details p {
+            font-size: 10px;
+            color: #8996a8;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-date {
+            font-size: 9px;
+            color: #a0aaba;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 10px;
+            color: #9aa5b4;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 16px;
+            }
+
+            .brand {
+                padding-bottom: 18px;
+            }
+
+            .navigation {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .menu-heading {
+                padding-bottom: 10px;
+            }
+
+            .menu-item {
+                padding: 11px;
+            }
+
+            .coming-soon {
+                display: none;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+            }
+
+            .system-status {
+                padding: 10px;
+            }
+
+            .topbar {
+                padding: 18px;
+            }
+
+            .dashboard-content {
+                padding: 20px 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 11px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .overview-heading {
+                align-items: flex-start;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .activity-date {
+                display: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-profile {
+                display: none;
+            }
+
+            .overview-heading h2 {
+                font-size: 17px;
+            }
+        }
+        /* FORCE BLACK SIDEBAR THEME */
+
+.sidebar {
+    background: #111216 !important;
+    background-color: #111216 !important;
+    border-right: 1px solid #30343c !important;
+}
+
+.sidebar .menu-item {
+    color: #c5c5cc !important;
+}
+
+.sidebar .menu-item:hover {
+    background: #26282e !important;
+    color: #ffffff !important;
+}
+
+.sidebar .menu-item.active {
+    background: #382719 !important;
+    color: #ffad5c !important;
+    border-left: 3px solid #ff8a24 !important;
+}
+
+.sidebar .menu-icon {
+    color: #ff8a24 !important;
+}
+    </style>
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">F</div>
+
+            <div>
+                <h2>FuelFlow<span>360</span></h2>
+                <small>FUEL MANAGEMENT SYSTEM</small>
+            </div>
+
+        </div>
+
+
+        <p class="menu-heading">MAIN MENU</p>
+
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="menu-item active">
+
+                <span class="menu-icon">▦</span>
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('products') }}"
+               class="menu-item">
+
+                <span class="menu-icon">◈</span>
+                Product Management
+
+            </a>
+
+
+            <a href="{{ url_for('imports') }}"
+               class="menu-item">
+
+                <span class="menu-icon">⇧</span>
+                Import Centre
+
+            </a>
+
+
+           <a href="{{ url_for('inventory') }}" class="menu-item">
+    <span class="menu-icon">◇</span>
+    Inventory Management
+</a>
+
+<a href="{{ url_for('distributions') }}"
+   class="menu-item">
+
+    <span class="menu-icon">▤</span>
+    Distribution Management
+
+</a>
+
+<a href="{{ url_for('reports') }}" class="menu-item">
+    <span class="menu-icon">◉</span>
+    Reports Management
+</a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="live-dot"></span>
+                System Operational
+            </div>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-link">
+                ⇥ Sign Out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>FuelFlow360 Dashboard</h1>
+                <p>Fuel inventory and operational management system</p>
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    {{ full_name[0]|upper if full_name else 'U' }}
+                </div>
+
+                <div>
+                    <strong>{{ full_name }}</strong>
+                    <small>{{ role|capitalize }}</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-content">
+
+
+            <!-- OVERVIEW -->
+
+            <div class="overview-heading">
+
+                <div>
+                    <h2>Operational Overview</h2>
+                    <p>Monitor your fuel inventory and storage performance.</p>
+                </div>
+
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    SYSTEM LIVE
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 STATISTICS CARDS
+            ================================== -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Total Products</span>
+                        <div class="stat-icon icon-blue">◈</div>
+                    </div>
+
+                    <div class="stat-value">
+                        {{ product_count }}
+                    </div>
+
+                    <div class="stat-description">
+                        Registered fuel products
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Storage Tanks</span>
+                        <div class="stat-icon icon-purple">▣</div>
+                    </div>
+
+                    <div class="stat-value">
+                        {{ tank_count }}
+                    </div>
+
+                    <div class="stat-description">
+                        Registered storage tanks
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Total Available Stock</span>
+                        <div class="stat-icon icon-green">◉</div>
+                    </div>
+
+                    <div class="stat-value">
+                        {{ "{:,.2f}".format(total_stock or 0) }}
+                    </div>
+
+                    <div class="stat-description">
+                        Current inventory quantity
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Low Stock Alerts</span>
+                        <div class="stat-icon icon-orange">⚠</div>
+                    </div>
+
+                    <div class="stat-value">
+                        {{ low_stock_count }}
+                    </div>
+
+                    <div class="stat-description">
+                        Tanks at or below 20% capacity
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================
+                 CHARTS
+            ================================== -->
+
+            <div class="charts-grid">
+
+
+                <!-- BAR CHART -->
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>Tank Stock Levels</h3>
+
+                        <p>Current stock percentage by tank</p>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="tankChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOUGHNUT CHART -->
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <h3>Inventory Distribution</h3>
+
+                        <p>Available stock compared to total capacity</p>
+
+                    </div>
+
+                    <div class="distribution-container">
+
+                        <canvas id="distributionChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================
+                 TANK INVENTORY
+            ================================== -->
+
+            <div class="panel inventory-panel">
+
+
+                <div class="inventory-header">
+
+                    <div>
+                        <h3>Tank Inventory</h3>
+                        <p>Current fuel storage status</p>
+                    </div>
+
+                    <span class="tank-count-badge">
+                        {{ tank_count }} Tanks
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="inventory-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Tank Code</th>
+                                <th>Fuel Product</th>
+                                <th>Current Stock</th>
+                                <th>Capacity</th>
+                                <th>Stock Level</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for tank in tanks %}
+
+                            {% set percentage = tank["stock_percentage"] or 0 %}
+                            {% set percentage = [percentage, 100] | min %}
+                            {% set percentage = [percentage, 0] | max %}
+
+                            <tr>
+
+                                <td>
+                                    <span class="tank-code">
+                                        {{ tank["tank_code"] }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    {{ tank["product_name"] or "Unassigned" }}
+                                </td>
+
+
+                                <td>
+                                    {{ "{:,.2f}".format(tank["current_stock"] or 0) }}
+                                </td>
+
+
+                                <td>
+                                    {{ "{:,.2f}".format(tank["capacity"] or 0) }}
+                                </td>
+
+
+                                <td>
+
+                                    <div class="progress-container">
+
+                                        <div class="progress-track">
+
+                                            <div
+                                                class="progress-fill
+                                                {% if percentage <= 10 %}danger
+                                                {% elif percentage <= 20 %}warning
+                                                {% endif %}"
+                                                style="width: {{ percentage }}%;">
+                                            </div>
+
+                                        </div>
+
+                                        <span class="percentage">
+                                            {{ percentage }}%
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if percentage <= 10 %}
+
+                                        <span class="status-tag status-danger">
+                                            Critical
+                                        </span>
+
+                                    {% elif percentage <= 20 %}
+
+                                        <span class="status-tag status-warning">
+                                            Low Stock
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status-tag status-normal">
+                                            Normal
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6" class="empty-row">
+                                    No storage tanks registered yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 RECENT ACTIVITIES
+            ================================== -->
+
+            <div class="panel activity-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Recent Activities</h3>
+
+                    <p>Latest recorded system operations</p>
+
+                </div>
+
+
+                <div class="activity-list">
+
+                    {% for activity in recent_activities %}
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            ↗
+                        </div>
+
+                        <div class="activity-details">
+
+                            <strong>
+                                {{ activity["action"] | replace("_", " ") | title }}
+                            </strong>
+
+                            <p>
+                                {{ activity["details"] }}
+                                · By {{ activity["username"] }}
+                            </p>
+
+                        </div>
+
+                        <span class="activity-date">
+                            {{ activity["created_at"] }}
+                        </span>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="empty-row">
+                        No recent activities recorded.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                FuelFlow360 © 2026
+                · Smart Fuel Inventory Management System
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     CHART DATA AND JAVASCRIPT
+================================== -->
+
+<script>
+
+    // Tank data received from Flask
+
+    const tankLabels = {{ tanks | map(attribute="tank_code") | list | tojson }};
+
+    const tankPercentages = {{ tanks | map(attribute="stock_percentage") | list | tojson }};
+
+    const tankStocks = {{ tanks | map(attribute="current_stock") | list | tojson }};
+
+    const tankCapacities = {{ tanks | map(attribute="capacity") | list | tojson }};
+
+
+    // Calculate total stock and capacity
+
+    const availableStock = tankStocks.reduce(
+        (total, value) => total + (Number(value) || 0), 0
+    );
+
+    const totalCapacity = tankCapacities.reduce(
+        (total, value) => total + (Number(value) || 0), 0
+    );
+
+    const remainingCapacity = Math.max(
+        totalCapacity - availableStock, 0
+    );
+
+
+    // BAR CHART
+
+    const tankCanvas = document.getElementById("tankChart");
+
+    new Chart(tankCanvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: tankLabels,
+
+            datasets: [{
+
+                label: "Stock Percentage",
+
+                data: tankPercentages.map(
+                    value => Math.min(Math.max(Number(value) || 0, 0), 100)
+                ),
+
+               backgroundColor: "#ff8a24",
+
+                borderRadius: 8,
+
+                barThickness: 48
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    max: 100,
+
+                    ticks: {
+                        callback: value => value + "%"
+                    },
+
+                    grid: {
+                       color: "#343840"
+                    }
+
+                },
+
+                x: {
+
+                    grid: {
+
+                        color: "#343840"
+                        
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // DOUGHNUT CHART
+
+    const distributionCanvas = document.getElementById(
+        "distributionChart"
+    );
+
+    new Chart(distributionCanvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Available Stock",
+                "Remaining Capacity"
+            ],
+
+            datasets: [{
+
+                data: [
+                    availableStock,
+                    remainingCapacity
+                ],
+backgroundColor: [
+    "#ff8a24",
+    "#343840"
+],
+
+                borderWidth: 0,
+
+                hoverOffset: 6
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            cutout: "72%",
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom",
+
+                    labels: {
+                        usePointStyle: true,
+                        padding: 16,
+                        font: {
+                            size: 11
+                        }
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

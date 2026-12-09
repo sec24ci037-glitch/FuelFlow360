@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuelFlow360 | Import Preview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/import.css') }}">
+
+    <style>
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .summary-card,
+        .result-panel {
+            padding: 22px;
+            background: #14263a;
+            border: 1px solid #293d54;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card h2 {
+            margin-top: 12px;
+            font-size: 28px;
+        }
+
+        .green { color: #5ee0ad; }
+        .red { color: #ff7777; }
+        .orange { color: #ffad45; }
+
+        .result-panel h2 {
+            margin-bottom: 18px;
+        }
+
+        .error-list {
+            color: #ff8888;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 13px 20px;
+            background: #ff9b32;
+            color: #101b29;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .note {
+            color: #91a5ba;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        @media(max-width: 700px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Import Validation Results</h2>
+            <p>FuelFlow360 · Petroleum Data Management</p>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout">Logout ↗</a>
+    </header>
+
+
+    <section class="welcome">
+        <div>
+            <h1>Import Preview</h1>
+            <p>File: {{ filename }}</p>
+        </div>
+
+        <div class="status">● VALIDATION COMPLETE</div>
+    </section>
+
+
+    {% if result.success %}
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <p>Total Records</p>
+            <h2 class="orange">{{ result.total_rows }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Valid Records</p>
+            <h2 class="green">{{ result.valid_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Invalid Records</p>
+            <h2 class="red">{{ result.invalid_count }}</h2>
+        </div>
+
+    </section>
+
+
+    <section class="result-panel">
+
+        <h2 class="green">✓ Valid Records</h2>
+
+        {% if result.valid_records %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Shipment</th>
+                        <th>Product</th>
+                        <th>Tank</th>
+                        <th>Quantity (L)</th>
+                        <th>Origin</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in result.valid_records %}
+                    <tr>
+                        <td>{{ record.shipment_id }}</td>
+                        <td>{{ record.product_code }}</td>
+                        <td>{{ record.tank_code }}</td>
+                        <td>{{ record.quantity }}</td>
+                        <td>{{ record.origin }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <p>No valid records found.</p>
+        {% endif %}
+
+    </section>
+
+
+    <section class="result-panel">
+
+        <h2 class="red">✕ Invalid Records</h2>
+
+        {% if result.invalid_records %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Row</th>
+                        <th>Shipment</th>
+                        <th>Product</th>
+                        <th>Validation Errors</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in result.invalid_records %}
+                    <tr>
+                        <td>{{ item.record.row_number }}</td>
+                        <td>{{ item.record.shipment_id }}</td>
+                        <td>{{ item.record.product_code }}</td>
+
+                        <td>
+                            <ul class="error-list">
+                                {% for error in item.errors %}
+                                <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <p class="green">All records passed validation.</p>
+        {% endif %}
+
+    </section>
+
+
+    {% else %}
+
+    <section class="result-panel">
+        <h2 class="red">Validation Failed</h2>
+
+        <p>{{ result.message }}</p>
+
+        {% if result.missing_columns %}
+        <ul class="error-list">
+            {% for column in result.missing_columns %}
+            <li>Missing column: {{ column }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+
+    {% endif %}
+
+
+    <p class="note">
+        This is a preview only. No shipment records have been
+        saved and no tank stock has been changed.
+    </p>
+
+    <a href="{{ url_for('imports') }}" class="back-button">
+        ← Back to Import Centre
+    </a>
+
+</main>
+
+</body>
+</html>
